@@ -50,9 +50,111 @@ export const RegisterComplaint = () => {
     }
   };
 
-  const handleCameraCapture = () => {
-    if (cameraInputRef.current) {
-      cameraInputRef.current.click();
+  const handleCameraCapture = async () => {
+    try {
+      // Request camera access
+      const stream = await navigator.mediaDevices.getUserMedia({ 
+        video: { facingMode: 'environment' } // Use back camera if available
+      });
+      
+      // Create video element to show camera preview
+      const video = document.createElement('video');
+      video.srcObject = stream;
+      video.autoplay = true;
+      
+      // Create canvas for capturing the photo
+      const canvas = document.createElement('canvas');
+      const context = canvas.getContext('2d');
+      
+      // Create a modal dialog for camera preview
+      const modal = document.createElement('div');
+      modal.style.position = 'fixed';
+      modal.style.top = '0';
+      modal.style.left = '0';
+      modal.style.width = '100%';
+      modal.style.height = '100%';
+      modal.style.backgroundColor = 'rgba(0,0,0,0.9)';
+      modal.style.zIndex = '1000';
+      modal.style.display = 'flex';
+      modal.style.flexDirection = 'column';
+      modal.style.alignItems = 'center';
+      modal.style.justifyContent = 'center';
+      
+      // Add video preview
+      video.style.maxWidth = '100%';
+      video.style.maxHeight = '70vh';
+      modal.appendChild(video);
+      
+      // Add capture button
+      const captureBtn = document.createElement('button');
+      captureBtn.textContent = 'Capture Photo';
+      captureBtn.style.margin = '20px';
+      captureBtn.style.padding = '10px 20px';
+      captureBtn.style.backgroundColor = 'var(--primary)';
+      captureBtn.style.color = 'white';
+      captureBtn.style.border = 'none';
+      captureBtn.style.borderRadius = '4px';
+      captureBtn.style.cursor = 'pointer';
+      modal.appendChild(captureBtn);
+      
+      // Add close button
+      const closeBtn = document.createElement('button');
+      closeBtn.textContent = 'Cancel';
+      closeBtn.style.padding = '10px 20px';
+      closeBtn.style.backgroundColor = 'transparent';
+      closeBtn.style.color = 'white';
+      closeBtn.style.border = '1px solid white';
+      closeBtn.style.borderRadius = '4px';
+      closeBtn.style.cursor = 'pointer';
+      modal.appendChild(closeBtn);
+      
+      document.body.appendChild(modal);
+      
+      // Handle capture
+      captureBtn.onclick = () => {
+        // Set canvas size to match video
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        
+        // Draw video frame to canvas
+        context?.drawImage(video, 0, 0, canvas.width, canvas.height);
+        
+        // Convert canvas to file
+        canvas.toBlob((blob) => {
+          if (blob) {
+            const file = new File([blob], `camera-capture-${Date.now()}.jpg`, { type: 'image/jpeg' });
+            
+            // Add to uploaded files
+            setUploadedFiles([...uploadedFiles, file]);
+            setFormData(prev => ({
+              ...prev,
+              media: [...prev.media, file]
+            }));
+            
+            toast({
+              title: "Photo Captured",
+              description: "Your photo has been added to the complaint",
+            });
+          }
+          
+          // Clean up
+          stream.getTracks().forEach(track => track.stop());
+          document.body.removeChild(modal);
+        }, 'image/jpeg');
+      };
+      
+      // Handle close
+      closeBtn.onclick = () => {
+        stream.getTracks().forEach(track => track.stop());
+        document.body.removeChild(modal);
+      };
+      
+    } catch (error) {
+      toast({
+        title: "Camera Error",
+        description: "Could not access camera. Please check permissions or try uploading a photo instead.",
+        variant: "destructive"
+      });
     }
   };
 
