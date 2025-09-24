@@ -70,23 +70,25 @@ export const RoleSelector = ({ onRoleSelect, language }: RoleSelectorProps) => {
         {roles.map(({ role, icon: Icon, title }) => (
           <Card
             key={role}
-            className="group cursor-pointer hover:shadow-civic transition-all duration-300 hover:scale-105 border-border/50 w-full max-w-sm"
+            className="group cursor-pointer hover:shadow-civic transition-all duration-300 hover:scale-105 border-border/50 w-full max-w-sm h-64"
             onClick={() => onRoleSelect(role)}
           >
-            <div className="p-8 flex flex-col items-center text-center space-y-4">
-              <div className="w-20 h-20 bg-gradient-to-br from-orange-400/20 to-orange-600/20 rounded-2xl flex items-center justify-center group-hover:from-orange-400/30 group-hover:to-orange-600/30 transition-colors">
+            <div className="p-8 flex flex-col items-center text-center h-full relative">
+              <div className="w-20 h-20 bg-gradient-to-br from-orange-400/20 to-orange-600/20 rounded-2xl flex items-center justify-center group-hover:from-orange-400/30 group-hover:to-orange-600/30 transition-colors mb-4">
                 <Icon className="h-10 w-10 text-orange-600" />
               </div>
-              <div className="font-bold text-xl text-foreground">{title}</div>
-              <Button 
-                className="w-full mt-4 bg-orange-500 hover:bg-orange-600 text-white border-none"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onRoleSelect(role);
-                }}
-              >
-                Continue
-              </Button>
+              <div className="font-bold text-xl text-foreground mb-16">{title}</div>
+              <div className="absolute bottom-8 left-8 right-8">
+                <Button 
+                  className="w-full bg-orange-500 hover:bg-orange-600 text-white border-none"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onRoleSelect(role);
+                  }}
+                >
+                  Continue
+                </Button>
+              </div>
             </div>
           </Card>
         ))}

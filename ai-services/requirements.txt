@@ -19,7 +19,7 @@ aioredis==2.0.1
 
 # Monitoring & Observability
 sentry-sdk[fastapi]==1.35.0
-prometheus-fastapi-instrumentator==6.7.0
+prometheus-fastapi-instrumentator==7.1.0
 
 # Utilities
 python-jose[cryptography]==3.3.0

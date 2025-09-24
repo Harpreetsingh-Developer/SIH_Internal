@@ -1,0 +1,89 @@
+2025-09-19 03:32:31 [31merror[39m: UNCAUGHT EXCEPTION! 💥 Shutting down...
+2025-09-19 03:32:31 [31merror[39m: UNCAUGHT EXCEPTION! 💥 Shutting down...
+2025-09-19 03:32:31 [31merror[39m: UNCAUGHT EXCEPTION! 💥 Shutting down...
+2025-09-19 03:32:35 [31merror[39m: UNCAUGHT EXCEPTION! 💥 Shutting down...
+2025-09-19 03:32:49 [31merror[39m: UNCAUGHT EXCEPTION! 💥 Shutting down...
+2025-09-19 03:33:12 [31merror[39m: UNCAUGHT EXCEPTION! 💥 Shutting down...
+2025-09-19 03:33:12 [31merror[39m: UNCAUGHT EXCEPTION! 💥 Shutting down...
+2025-09-19 03:33:12 [31merror[39m: UNCAUGHT EXCEPTION! 💥 Shutting down...
+2025-09-19 03:33:12 [31merror[39m: Error name:
+2025-09-19 03:33:12 [31merror[39m: Error message:
+2025-09-19 03:33:12 [31merror[39m: Error name:
+2025-09-19 03:33:12 [31merror[39m: Error stack:
+2025-09-19 03:33:12 [31merror[39m: Error message:
+2025-09-19 03:33:12 [31merror[39m: Error stack:
+2025-09-19 03:33:12 [31merror[39m: Error name:
+2025-09-19 03:33:12 [31merror[39m: Error message:
+2025-09-19 03:33:12 [31merror[39m: Error stack:
+2025-09-19 03:33:12 [31merror[39m: UNCAUGHT EXCEPTION! 💥 Shutting down...
+2025-09-19 03:33:12 [31merror[39m: Error name:
+2025-09-19 03:33:12 [31merror[39m: Error message:
+2025-09-19 03:33:12 [31merror[39m: Error stack:
+2025-09-19 03:33:12 [31merror[39m: UNCAUGHT EXCEPTION! 💥 Shutting down...
+2025-09-19 03:33:12 [31merror[39m: Error name:
+2025-09-19 03:33:12 [31merror[39m: Error message:
+2025-09-19 03:33:12 [31merror[39m: Error stack:
+2025-09-19 03:34:27 [31merror[39m: UNCAUGHT EXCEPTION! 💥 Shutting down...
+2025-09-19 03:34:27 [31merror[39m: Error name:
+2025-09-19 03:34:27 [31merror[39m: Error message:
+2025-09-19 03:34:27 [31merror[39m: Error stack:
+2025-09-19 03:35:00 [31merror[39m: Port 5000 is already in use
+2025-09-19 03:35:00 [31merror[39m: Port 5000 is already in use
+2025-09-19 03:35:00 [31merror[39m: Port 5000 is already in use
+2025-09-19 03:35:00 [31merror[39m: Port 5000 is already in use
+2025-09-19 03:35:00 [31merror[39m: Port 5000 is already in use
+2025-09-19 03:35:00 [31merror[39m: Port 5000 is already in use
+2025-09-19 03:37:53 [31merror[39m: Port 5000 is already in use
+2025-09-19 03:42:31 [31merror[39m: Port 5000 is already in use
+2025-09-19 03:42:31 [31merror[39m: Port 5000 is already in use
+2025-09-19 03:42:31 [31merror[39m: Port 5000 is already in use
+2025-09-19 03:42:31 [31merror[39m: Port 5000 is already in use
+2025-09-19 03:42:31 [31merror[39m: Port 5000 is already in use
+2025-09-19 03:42:31 [31merror[39m: Port 5000 is already in use
+2025-09-19 03:42:31 [31merror[39m: Port 5000 is already in use
+2025-09-19 03:42:31 [31merror[39m: Port 5000 is already in use
+2025-09-19 03:48:08 [31merror[39m: Port 5000 is already in use
+2025-09-19 03:48:08 [31merror[39m: Port 5000 is already in use
+2025-09-19 03:48:08 [31merror[39m: Port 5000 is already in use
+2025-09-19 03:48:08 [31merror[39m: Port 5000 is already in use
+2025-09-19 03:48:08 [31merror[39m: Port 5000 is already in use
+2025-09-19 03:48:08 [31merror[39m: Port 5000 is already in use
+2025-09-19 03:48:08 [31merror[39m: Port 5000 is already in use
+2025-09-19 03:48:08 [31merror[39m: Port 5000 is already in use
+2025-09-19 03:48:17 [31merror[39m: Port 5000 is already in use
+2025-09-19 03:48:17 [31merror[39m: Port 5000 is already in use
+2025-09-19 03:48:17 [31merror[39m: Port 5000 is already in use
+2025-09-19 03:48:17 [31merror[39m: Port 5000 is already in use
+2025-09-19 03:48:17 [31merror[39m: Port 5000 is already in use
+2025-09-19 03:48:17 [31merror[39m: Port 5000 is already in use
+2025-09-19 03:48:17 [31merror[39m: Port 5000 is already in use
+2025-09-19 03:48:17 [31merror[39m: Port 5000 is already in use
+2025-09-19 16:01:33 [31merror[39m: ValidationError: Citizen validation failed: name: Path `name` is required., citizen_id: Path `citizen_id` is required.
+    at Document.invalidate (C:\Users\Asus\JANMITRA\backend\node_modules\mongoose\lib\document.js:3358:32)
+    at C:\Users\Asus\JANMITRA\backend\node_modules\mongoose\lib\document.js:3119:17
+    at C:\Users\Asus\JANMITRA\backend\node_modules\mongoose\lib\schemaType.js:1416:9
+    at process.processTicksAndRejections (node:internal/process/task_queues:85:11)
+2025-09-19 16:05:36 [31merror[39m: ValidationError: Citizen validation failed: name: Path `name` is required., citizen_id: Path `citizen_id` is required.
+    at Document.invalidate (C:\Users\Asus\JANMITRA\backend\node_modules\mongoose\lib\document.js:3358:32)
+    at C:\Users\Asus\JANMITRA\backend\node_modules\mongoose\lib\document.js:3119:17
+    at C:\Users\Asus\JANMITRA\backend\node_modules\mongoose\lib\schemaType.js:1416:9
+    at process.processTicksAndRejections (node:internal/process/task_queues:85:11)
+2025-09-19 16:08:57 [31merror[39m: ValidationError: Citizen validation failed: name: Path `name` is required., citizen_id: Path `citizen_id` is required.
+    at Document.invalidate (C:\Users\Asus\JANMITRA\backend\node_modules\mongoose\lib\document.js:3358:32)
+    at C:\Users\Asus\JANMITRA\backend\node_modules\mongoose\lib\document.js:3119:17
+    at C:\Users\Asus\JANMITRA\backend\node_modules\mongoose\lib\schemaType.js:1416:9
+    at process.processTicksAndRejections (node:internal/process/task_queues:85:11)
+2025-09-19 16:27:57 [31merror[39m: MongoServerError: E11000 duplicate key error collection: janmitra.citizens index: email_1 dup key: { email: null }
+    at InsertOneOperation.execute (C:\Users\Asus\JANMITRA\backend\node_modules\mongoose\node_modules\mongodb\lib\operations\insert.js:51:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async tryOperation (C:\Users\Asus\JANMITRA\backend\node_modules\mongoose\node_modules\mongodb\lib\operations\execute_operation.js:207:20)
+    at async executeOperation (C:\Users\Asus\JANMITRA\backend\node_modules\mongoose\node_modules\mongodb\lib\operations\execute_operation.js:75:16)
+    at async Collection.insertOne (C:\Users\Asus\JANMITRA\backend\node_modules\mongoose\node_modules\mongodb\lib\collection.js:157:16)
+2025-09-19 16:37:30 [31merror[39m: MongoServerError: E11000 duplicate key error collection: janmitra.citizens index: email_1 dup key: { email: null }
+    at InsertOneOperation.execute (C:\Users\Asus\JANMITRA\backend\node_modules\mongoose\node_modules\mongodb\lib\operations\insert.js:51:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async tryOperation (C:\Users\Asus\JANMITRA\backend\node_modules\mongoose\node_modules\mongodb\lib\operations\execute_operation.js:207:20)
+    at async executeOperation (C:\Users\Asus\JANMITRA\backend\node_modules\mongoose\node_modules\mongodb\lib\operations\execute_operation.js:75:16)
+    at async Collection.insertOne (C:\Users\Asus\JANMITRA\backend\node_modules\mongoose\node_modules\mongodb\lib\collection.js:157:16)
+2025-09-19 19:43:54 [31merror[39m: Invalid role in /me endpoint
+2025-09-19 19:44:13 [31merror[39m: Invalid role in /me endpoint

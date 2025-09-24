@@ -1,0 +1,20 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 30
+    },
+    "auditLog": "C:\\Users\\Asus\\JANMITRA\\logs\\.b81908cd2dcdf77686a242f9718fdcb21037e9b8-audit.json",
+    "files": [
+        {
+            "date": 1757962505358,
+            "name": "C:\\Users\\Asus\\JANMITRA\\logs\\error-2025-09-16.log",
+            "hash": "254b15024d5140c2109a85ba3c4b9c1bb1e1b48fbc4c1a182cb183761e7ad6b4"
+        },
+        {
+            "date": 1758092322717,
+            "name": "C:\\Users\\Asus\\JANMITRA\\logs\\error-2025-09-17.log",
+            "hash": "4402248cdd5efbb5998a530a3b2ea468fc8c1d71c77b17c2c2042b3051e1b63b"
+        }
+    ],
+    "hashType": "sha256"
+}

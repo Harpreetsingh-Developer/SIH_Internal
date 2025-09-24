@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const aiClient = axios.create({
-  baseURL: import.meta.env.VITE_AI_SERVICE_URL || 'http://localhost:8000',
+  baseURL: import.meta.env.VITE_AI_SERVICE_URL || 'http://localhost:8001',
   timeout: 15000,
   headers: {
     'Content-Type': 'application/json',
@@ -52,7 +52,7 @@ export interface ComplaintData {
 class AIService {
   async analyzeText(text: string): Promise<AIServiceResponse> {
     try {
-      const response = await aiClient.post('/api/ai/analyze', {
+      const response = await aiClient.post('/brief-description', {
         description: text,
         category: 'General',
         location: {
@@ -70,7 +70,7 @@ class AIService {
 
   async getDangerScore(complaintData: ComplaintData): Promise<AIDangerScoreResponse> {
     try {
-      const response = await aiClient.post('/api/ai/danger-score', complaintData);
+      const response = await aiClient.post('/danger-score', complaintData);
       return response.data;
     } catch (error: any) {
       console.error('Danger Score Error:', error);

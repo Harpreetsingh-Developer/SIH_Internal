@@ -20,12 +20,14 @@ redisClient?.on('error', (err) => {
   console.error('Redis error:', err);
 });
 
-// Fallback to in-memory store if Redis is not available
-const store = redisClient 
-  ? new RedisStore({
-      sendCommand: (...args) => redisClient.call(...args),
-    })
-  : new rateLimit.MemoryStore();
+// Function to create a new store instance for each rate limiter
+const createStore = () => {
+  return redisClient 
+    ? new RedisStore({
+        sendCommand: (...args) => redisClient.call(...args),
+      })
+    : new rateLimit.MemoryStore();
+};
 
 // Common rate limit message
 const rateLimitMessage = {
@@ -47,7 +49,7 @@ const authLimiter = rateLimit.rateLimit({
   max: 5,
   standardHeaders: true,
   legacyHeaders: false,
-  store,
+  store: createStore(),
   handler: rateLimitHandler,
   keyGenerator: (req) => {
     return `auth:${req.ip}`;
@@ -63,7 +65,7 @@ const complaintLimiter = rateLimit.rateLimit({
   max: 20,
   standardHeaders: true,
   legacyHeaders: false,
-  store,
+  store: createStore(),
   handler: rateLimitHandler,
   keyGenerator: (req) => {
     return `complaint:${req.user?._id || req.ip}`;
@@ -83,7 +85,7 @@ const supervisorLimiter = rateLimit.rateLimit({
   max: 10,
   standardHeaders: true,
   legacyHeaders: false,
-  store,
+  store: createStore(),
   handler: rateLimitHandler,
   keyGenerator: (req) => {
     return `escalate:${req.user?._id || req.ip}`;
@@ -99,7 +101,7 @@ const generalLimiter = rateLimit.rateLimit({
   max: 100,
   standardHeaders: true,
   legacyHeaders: false,
-  store,
+  store: createStore(),
   handler: rateLimitHandler,
   keyGenerator: (req) => {
     // Use user ID if authenticated, otherwise use IP

@@ -1,0 +1,190 @@
+2025-09-16 00:25:05 [[31MERROR[39M] [921fe723-963d-41f6-8d6b-029d4e4bffa8]: uncaughtException: await is only valid in async functions and the top level bodies of modules
+C:\Users\Asus\JANMITRA\controllers\authController.js:187
+  const existingUser = await User.findOne({ phone });
+                       ^^^^^
+
+SyntaxError: await is only valid in async functions and the top level bodies of modules
+    at wrapSafe (node:internal/modules/cjs/loader:1662:18)
+    at Module._compile (node:internal/modules/cjs/loader:1704:20)
+    at Object..js (node:internal/modules/cjs/loader:1895:10)
+    at Module.load (node:internal/modules/cjs/loader:1465:32)
+    at Function._load (node:internal/modules/cjs/loader:1282:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+    at Module.require (node:internal/modules/cjs/loader:1487:12)
+    at require (node:internal/modules/helpers:135:16)
+    at Object.<anonymous> (C:\Users\Asus\JANMITRA\routes\auth.js:15:5)
+{
+  "error": {},
+  "exception": true,
+  "date": "Tue Sep 16 2025 00:25:05 GMT+0530 (India Standard Time)",
+  "process": {
+    "pid": 47552,
+    "uid": null,
+    "gid": null,
+    "cwd": "C:\\Users\\Asus\\JANMITRA",
+    "execPath": "C:\\Program Files\\nodejs\\node.exe",
+    "version": "v22.16.0",
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\Asus\\JANMITRA\\server.js"
+    ],
+    "memoryUsage": {
+      "rss": 73584640,
+      "heapTotal": 36880384,
+      "heapUsed": 26633992,
+      "external": 20645966,
+      "arrayBuffers": 18264736
+    }
+  },
+  "os": {
+    "loadavg": [
+      0,
+      0,
+      0
+    ],
+    "uptime": 125810.093
+  },
+  "trace": [
+    {
+      "column": 18,
+      "file": "node:internal/modules/cjs/loader",
+      "function": "wrapSafe",
+      "line": 1662,
+      "method": null,
+      "native": false
+    },
+    {
+      "column": 20,
+      "file": "node:internal/modules/cjs/loader",
+      "function": "Module._compile",
+      "line": 1704,
+      "method": "_compile",
+      "native": false
+    },
+    {
+      "column": 10,
+      "file": "node:internal/modules/cjs/loader",
+      "function": "Object..js",
+      "line": 1895,
+      "method": ".js",
+      "native": false
+    },
+    {
+      "column": 32,
+      "file": "node:internal/modules/cjs/loader",
+      "function": "Module.load",
+      "line": 1465,
+      "method": "load",
+      "native": false
+    },
+    {
+      "column": 12,
+      "file": "node:internal/modules/cjs/loader",
+      "function": "Function._load",
+      "line": 1282,
+      "method": "_load",
+      "native": false
+    },
+    {
+      "column": 14,
+      "file": "node:diagnostics_channel",
+      "function": "TracingChannel.traceSync",
+      "line": 322,
+      "method": "traceSync",
+      "native": false
+    },
+    {
+      "column": 24,
+      "file": "node:internal/modules/cjs/loader",
+      "function": "wrapModuleLoad",
+      "line": 235,
+      "method": null,
+      "native": false
+    },
+    {
+      "column": 12,
+      "file": "node:internal/modules/cjs/loader",
+      "function": "Module.require",
+      "line": 1487,
+      "method": "require",
+      "native": false
+    },
+    {
+      "column": 16,
+      "file": "node:internal/modules/helpers",
+      "function": "require",
+      "line": 135,
+      "method": null,
+      "native": false
+    },
+    {
+      "column": 5,
+      "file": "C:\\Users\\Asus\\JANMITRA\\routes\\auth.js",
+      "function": null,
+      "line": 15,
+      "method": null,
+      "native": false
+    }
+  ],
+  "service": "janmitra-api",
+  "env": "development",
+  "node_version": "v22.16.0",
+  "hostname": "KESHAV-ASUSF15",
+  "pid": 47552
+}
+C:\Users\Asus\JANMITRA\controllers\authController.js:187
+  const existingUser = await User.findOne({ phone });
+                       ^^^^^
+
+SyntaxError: await is only valid in async functions and the top level bodies of modules
+    at wrapSafe (node:internal/modules/cjs/loader:1662:18)
+    at Module._compile (node:internal/modules/cjs/loader:1704:20)
+    at Object..js (node:internal/modules/cjs/loader:1895:10)
+    at Module.load (node:internal/modules/cjs/loader:1465:32)
+    at Function._load (node:internal/modules/cjs/loader:1282:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+    at Module.require (node:internal/modules/cjs/loader:1487:12)
+    at require (node:internal/modules/helpers:135:16)
+    at Object.<anonymous> (C:\Users\Asus\JANMITRA\routes\auth.js:15:5)
+2025-09-16 00:25:05 [[31MERROR[39M] [921fe723-963d-41f6-8d6b-029d4e4bffa8]: Uncaught Exception: await is only valid in async functions and the top level bodies of modules
+{
+  "service": "janmitra-api",
+  "env": "development",
+  "node_version": "v22.16.0",
+  "hostname": "KESHAV-ASUSF15",
+  "pid": 47552,
+  "name": "SyntaxError"
+}
+C:\Users\Asus\JANMITRA\controllers\authController.js:187
+  const existingUser = await User.findOne({ phone });
+                       ^^^^^
+
+SyntaxError: await is only valid in async functions and the top level bodies of modules
+    at wrapSafe (node:internal/modules/cjs/loader:1662:18)
+    at Module._compile (node:internal/modules/cjs/loader:1704:20)
+    at Object..js (node:internal/modules/cjs/loader:1895:10)
+    at Module.load (node:internal/modules/cjs/loader:1465:32)
+    at Function._load (node:internal/modules/cjs/loader:1282:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+    at Module.require (node:internal/modules/cjs/loader:1487:12)
+    at require (node:internal/modules/helpers:135:16)
+    at Object.<anonymous> (C:\Users\Asus\JANMITRA\routes\auth.js:15:5)
+2025-09-16 03:37:45 [[31MERROR[39M] [da516b1e-2942-4629-bd59-ca653fac18fa]: MongoDB connection error: Can't call `openUri()` on an active connection with different connection strings. Make sure you aren't calling `mongoose.connect()` multiple times. See: https://mongoosejs.com/docs/connections.html#multiple_connections
+{
+  "service": "janmitra-api",
+  "env": "test",
+  "node_version": "v22.16.0",
+  "hostname": "KESHAV-ASUSF15",
+  "pid": 34928
+}
+2025-09-16 03:38:31 [[31MERROR[39M] [ed2b35ce-6616-484f-be74-b0cad2fa8f7d]: MongoDB connection error: Can't call `openUri()` on an active connection with different connection strings. Make sure you aren't calling `mongoose.connect()` multiple times. See: https://mongoosejs.com/docs/connections.html#multiple_connections
+{
+  "service": "janmitra-api",
+  "env": "test",
+  "node_version": "v22.16.0",
+  "hostname": "KESHAV-ASUSF15",
+  "pid": 40208
+}

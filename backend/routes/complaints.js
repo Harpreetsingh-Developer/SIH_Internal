@@ -4,16 +4,29 @@
 const express = require('express');
 const router = express.Router();
 const axios = require('axios');
+const { validationResult } = require('express-validator');
 const { Complaint, Citizen } = require('../models');
 const { calculateDistance } = require('../utils/geo');
 const { authenticateToken, requireRole, requireCitizen, requireStaff, requireSupervisor, requireStaffOrSupervisor } = require('../middleware/auth');
 const { notifyComplaintStatusChange, notifyComplaintUpvoted, notifyStaffNewComplaint } = require('../utils/notifications');
 const { uploadMultiple, handleUploadError, processUploadedFiles } = require('../middleware/upload');
 const { v4: uuidv4 } = require('uuid');
+const { cacheMiddleware, invalidateCache, keyBuilders, invalidationPatterns } = require('../middleware/cacheMiddleware');
+const { validateRefile, refileValidation, validateStatusUpdate, updateStatusValidation } = require('../middleware/complaintValidation');
 
 // AI Service Configuration
 const AI_SERVICE_URL = process.env.AI_SERVICE_URL || 'http://localhost:8000';
 const AI_REQUEST_TIMEOUT = 5000; // 5 seconds
+
+/**
+ * Middleware to check if staff has access to the department
+ */
+function checkDepartmentAccess(req, res, next) {
+  // In a real implementation, this would check if the staff member
+  // has access to the department associated with the complaint
+  // For now, we'll just pass through
+  next();
+}
 
 /**
  * Call AI service to analyze complaint
@@ -186,7 +199,7 @@ router.post('/', authenticateToken, requireRole(['citizen']), (req, res, next) =
     const complaint_id = Complaint.generateComplaintId();
 
     // AI Analysis (if AI service is available)
-    let aiAnalysis = null;
+    // aiAnalysis is already declared above
     let finalCategory = category || 'other';
     let dangerScore = 0;
     let duplicates = [];
@@ -232,7 +245,7 @@ router.post('/', authenticateToken, requireRole(['citizen']), (req, res, next) =
     const complaint = new Complaint({
       _id: `COMP-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).substr(2, 5).toUpperCase()}`,
       citizen_id,
-      description: aiAnalysis.auto_description || description,
+      description: aiAnalysis && aiAnalysis.auto_description ? aiAnalysis.auto_description : description,
       original_description: description, // Store original for reference
       category,
       location: {
@@ -534,7 +547,8 @@ router.post('/:id/refile',
         errors: errors.array() 
       });
     }
-  try {
+    
+    try {
     const { id } = req.params;
     const { description, media = [], note } = req.body;
 

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -17,6 +17,8 @@ export const RegisterComplaint = () => {
   const [step, setStep] = useState(1);
   const [isRecording, setIsRecording] = useState(false);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const cameraInputRef = useRef<HTMLInputElement>(null);
   const [formData, setFormData] = useState({
     category: '',
     location: '',
@@ -24,6 +26,7 @@ export const RegisterComplaint = () => {
     description: '',
     media: [] as File[]
   });
+  const [uploadedFiles, setUploadedFiles] = useState<File[]>([]);
   const [complaintNumber, setComplaintNumber] = useState('');
   const [aiAnalysis, setAiAnalysis] = useState(null);
 
@@ -41,7 +44,63 @@ export const RegisterComplaint = () => {
     'Others'
   ];
 
+  const handleFileUpload = () => {
+    if (fileInputRef.current) {
+      fileInputRef.current.click();
+    }
+  };
+
+  const handleCameraCapture = () => {
+    if (cameraInputRef.current) {
+      cameraInputRef.current.click();
+    }
+  };
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = e.target.files;
+    if (files && files.length > 0) {
+      const file = files[0];
+      // Check if the file is an image
+      if (!file.type.startsWith('image/')) {
+        toast({
+          title: "Invalid File Type",
+          description: "Please upload an image file (jpg, png, etc.)",
+          variant: "destructive"
+        });
+        return;
+      }
+
+      setUploadedFiles([...uploadedFiles, file]);
+      setFormData(prev => ({
+        ...prev,
+        media: [...prev.media, file]
+      }));
+
+      toast({
+        title: "File Uploaded",
+        description: "Your photo has been added to the complaint",
+      });
+    }
+  };
+
+  const handleRemoveFile = (index: number) => {
+    const newFiles = uploadedFiles.filter((_, i) => i !== index);
+    setUploadedFiles(newFiles);
+    setFormData(prev => ({
+      ...prev,
+      media: newFiles
+    }));
+  };
+
   const handleNext = () => {
+    if (step === 1 && uploadedFiles.length === 0) {
+      toast({
+        title: "Upload Required",
+        description: "Please upload at least one photo before continuing",
+        variant: "destructive"
+      });
+      return;
+    }
     if (step < 4) setStep(step + 1);
   };
 
@@ -197,22 +256,74 @@ export const RegisterComplaint = () => {
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-6">
-                <div className="border-2 border-dashed border-border rounded-lg p-8 text-center hover:border-primary/50 transition-colors cursor-pointer">
+                <input
+                  type="file"
+                  ref={fileInputRef}
+                  onChange={handleFileChange}
+                  accept="image/*"
+                  className="hidden"
+                />
+                <input
+                  type="file"
+                  ref={cameraInputRef}
+                  onChange={handleFileChange}
+                  accept="image/*"
+                  capture="environment"
+                  className="hidden"
+                />
+                <div 
+                  className="border-2 border-dashed border-border rounded-lg p-8 text-center hover:border-primary/50 transition-colors cursor-pointer"
+                  onClick={handleFileUpload}
+                >
                   <Upload className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-                  <h3 className="font-semibold mb-2">Upload Photos or Videos</h3>
+                  <h3 className="font-semibold mb-2">Upload Photos</h3>
                   <p className="text-muted-foreground text-sm mb-4">
                     Click to upload or drag and drop files here
                   </p>
-                  <Button variant="outline">Choose Files</Button>
+                  <Button variant="outline" onClick={(e) => { e.stopPropagation(); handleFileUpload(); }}>
+                    Choose Files
+                  </Button>
                 </div>
-                <div className="flex justify-center">
-                  <Button variant="outline" className="flex items-center">
+
+                {uploadedFiles.length > 0 && (
+                  <div className="mt-4 space-y-2">
+                    <h4 className="font-medium text-sm">Uploaded Files:</h4>
+                    {uploadedFiles.map((file, index) => (
+                      <div key={index} className="flex items-center justify-between bg-muted/30 p-2 rounded">
+                        <div className="flex items-center space-x-2">
+                          <img
+                            src={URL.createObjectURL(file)}
+                            alt={`Preview ${index + 1}`}
+                            className="w-12 h-12 object-cover rounded"
+                          />
+                          <div>
+                            <p className="text-sm font-medium truncate">{file.name}</p>
+                            <p className="text-xs text-muted-foreground">
+                              {(file.size / 1024).toFixed(2)} KB
+                            </p>
+                          </div>
+                        </div>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          className="text-destructive hover:text-destructive/90"
+                          onClick={() => handleRemoveFile(index)}
+                        >
+                          Remove
+                        </Button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                <div className="flex justify-between mt-6">
+                  <Button variant="outline" className="flex items-center" onClick={handleCameraCapture}>
                     <Camera className="h-4 w-4 mr-2" />
                     Take Photo
                   </Button>
-                </div>
-                <div className="flex justify-end">
-                  <Button onClick={handleNext}>Next</Button>
+                  <Button onClick={handleNext}>
+                    Continue to Location
+                  </Button>
                 </div>
               </CardContent>
             </Card>
